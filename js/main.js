@@ -1613,12 +1613,6 @@
         '<span class="nl-kicker">📦 Newsletter · Sun · Tue · Thu</span>' +
         '<h2 class="nl-title" id="nlPopTitle">SCM Daily Drop.</h2>' +
         '<p class="nl-lead">Supply chain, explained like a friend would. Every issue is a 4-minute read.</p>' +
-        '<ul class="nl-list">' +
-          '<li>⚔️ <b>Face-off:</b> FOB vs FCA, MRP vs DDMRP</li>' +
-          '<li>🕵️ <b>Hidden in plain sight:</b> what you hear at work but never got taught</li>' +
-          '<li>🧠 <b>Deep dive:</b> with Bangladesh examples and real numbers</li>' +
-          '<li>📰 <b>The one story:</b> the hottest SCM news, and why it matters</li>' +
-        '</ul>' +
         '<form class="nl-form" action="' + ACTION + '" method="post" novalidate>' +
           '<label class="sr-only" for="nlPopEmail">Email address</label>' +
           '<input id="nlPopEmail" name="email_address" type="email" required placeholder="you@email.com" autocomplete="email">' +
