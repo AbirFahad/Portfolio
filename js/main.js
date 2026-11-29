@@ -1613,6 +1613,11 @@
         '<span class="nl-kicker">📦 Newsletter · Sun · Tue · Thu</span>' +
         '<h2 class="nl-title" id="nlPopTitle">SCM Daily Drop.</h2>' +
         '<p class="nl-lead">Supply chain, explained like a friend would.<br>One concept, one comparison and the one SCM story you need to know.<br>A 4-minute read, every Sun, Tue &amp; Thu.</p>' +
+        '<ul class="nl-inside" aria-label="Inside every issue">' +
+          '<li class="in-or"><span aria-hidden="true">⚔️</span><b>Face-off</b><small>FOB vs FCA</small></li>' +
+          '<li class="in-vi"><span aria-hidden="true">🕵️</span><b>Hidden in plain sight</b><small>Never got taught</small></li>' +
+          '<li class="in-te"><span aria-hidden="true">📰</span><b>The one story</b><small>Why it matters</small></li>' +
+        '</ul>' +
       '</div>' +
       '<div class="nl-mail" aria-hidden="true">' +
         '<div class="nl-mail-hero"><span class="nl-pill">SCM DAILY DROP · #1</span>' +

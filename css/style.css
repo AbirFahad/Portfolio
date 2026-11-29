@@ -2804,7 +2804,25 @@ textarea { min-height: 130px; resize: vertical; }
 .nl-box .nl-form input { padding: 12px 18px; font-size: .95rem; flex: 1 1 auto; }
 .nl-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .nl-foot .nl-later { margin-top: 0; }
-.nl-box .nl-mail { margin: 18px 16px 0 0; }   /* keep clear of the × button */
+.nl-box .nl-mail { margin: 14px 16px 0 0; }   /* keep clear of the × button */
+/* colour strip along the top of the pop-up, in the newsletter's own colours */
+.nl-box::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, #e07a1f, #f4d35e, #2a9d8f, var(--accent));
+}
+/* "inside every issue": three small coloured cards under the 3 lines */
+.nl-inside { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.nl-inside li {
+  --c: 224,122,31; position: relative; display: grid; gap: 2px; padding: 11px 11px 10px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(var(--c), .2), rgba(var(--c), .05)); border: 1px solid rgba(var(--c), .35);
+  transition: transform .3s cubic-bezier(.3,1.4,.5,1), box-shadow .3s;
+}
+.nl-inside li.in-vi { --c: 139,92,246; }
+.nl-inside li.in-te { --c: 42,157,143; }
+.nl-inside li:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 12px 24px -14px rgba(var(--c), .9); }
+.nl-inside span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; font-size: 1rem; margin-bottom: 4px; background: rgba(var(--c), .25); }
+.nl-inside b { font-size: .78rem; line-height: 1.2; color: var(--text); }
+.nl-inside small { font-size: .7rem; color: var(--muted); }
 .nl-box .nl-btn { padding: 12px 22px; font-size: .95rem; }
 .nl-box .nl-msg { margin-top: 6px; font-size: .82rem; }
 .nl-x { width: 32px; height: 32px; top: 10px; right: 10px; font-size: 1rem; }
@@ -2844,6 +2862,11 @@ textarea { min-height: 130px; resize: vertical; }
   .nl-box .nl-form input { padding: 11px 14px; font-size: .88rem; }
   .nl-bottom { padding-top: 12px; }
   .nl-box .nl-title { font-size: 1.3rem; margin-top: 8px; }
+  .nl-inside { gap: 6px; margin-top: 12px; }
+  .nl-inside li { padding: 8px; border-radius: 11px; }
+  .nl-inside span { width: 24px; height: 24px; font-size: .8rem; margin-bottom: 2px; }
+  .nl-inside b { font-size: .68rem; }
+  .nl-inside small { display: none; }
   .nl-box .nl-lead { font-size: .85rem; margin-bottom: 10px; }
   .nl-box .nl-kicker { font-size: .7rem; padding: 4px 10px; }
   .nl-box .nl-fine { font-size: .72rem; }
