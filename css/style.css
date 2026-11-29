@@ -2796,8 +2796,8 @@ textarea { min-height: 130px; resize: vertical; }
 }
 .nl-x:hover, .nl-x:focus-visible { border-color: var(--accent); color: var(--accent); }
 .nl-x:focus-visible, .nl-later:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.nl-box .nl-title { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 10px 0 6px; }
-.nl-box .nl-lead { font-size: .9rem; }
+.nl-box .nl-title { font-size: clamp(1.3rem, 2.6vw, 1.6rem); margin: 10px 0 8px; }
+.nl-box .nl-lead { font-size: .84rem; line-height: 1.65; }
 /* bottom row: one long email box with the button on its right, small print under it */
 .nl-bottom { grid-column: 1 / -1; padding-top: 16px; border-top: 1px dashed var(--line); }
 .nl-box .nl-form { flex-wrap: nowrap; }
@@ -2812,9 +2812,9 @@ textarea { min-height: 130px; resize: vertical; }
 .nl-later:hover { color: var(--text); }
 
 /* the issue preview (a little white email) */
-.nl-mail { width: 100%; max-width: 210px; justify-self: center; background: #fff; color: #1f2933; border-radius: 16px; overflow: hidden; transform: rotate(2.5deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); transition: transform .4s; }
+.nl-mail { width: 100%; max-width: 230px; justify-self: center; background: #fff; color: #1f2933; border-radius: 16px; overflow: hidden; transform: rotate(2.5deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); transition: transform .4s; }
 .nl-box:hover .nl-mail { transform: rotate(0deg) translateY(-4px); }
-.nl-mail-hero { position: relative; height: 100px; padding: 12px; color: #fff; background: linear-gradient(135deg, #0b1f2a, #0f3d3e 60%, #14532d); }
+.nl-mail-hero { position: relative; height: 130px; padding: 12px; color: #fff; background: linear-gradient(135deg, #0b1f2a, #0f3d3e 60%, #14532d); }
 .nl-pill { display: inline-block; background: #e07a1f; font: 700 .6rem var(--font-body); letter-spacing: .1em; padding: 4px 10px; border-radius: 99px; }
 .nl-mail-h { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; line-height: 1.05; margin-top: 10px; }
 .nl-mail-h i { font-style: normal; color: #f4d35e; }
@@ -2828,6 +2828,9 @@ textarea { min-height: 130px; resize: vertical; }
 .nl-mini div:first-child { background: #0f3d3e; }
 .nl-mini .t { background: #2a9d8f; color: #fff; font-weight: 700; } .nl-mini .o { background: #e07a1f; color: #fff; font-weight: 700; }
 .nl-mini .l { background: #f1f5f4; font-weight: 700; } .nl-mini .tc { background: #e6f6f3; } .nl-mini .oc { background: #fff1e6; }
+.nl-stats { display: flex; gap: 5px; margin-top: 8px; }   /* 3 small number tiles at the bottom of the preview */
+.nl-stats div { flex: 1; background: #f3ecfd; border-radius: 6px; padding: 5px 4px; text-align: center; font-size: .52rem; color: #52606d; }
+.nl-stats b { display: block; font-size: .8rem; color: #6d28d9; }
 
 @media (max-width: 860px) {
   .nl-strip { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px 24px; }

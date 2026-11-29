@@ -1612,7 +1612,7 @@
       '<div class="nl-copy">' +
         '<span class="nl-kicker">📦 Newsletter · Sun · Tue · Thu</span>' +
         '<h2 class="nl-title" id="nlPopTitle">SCM Daily Drop.</h2>' +
-        '<p class="nl-lead">Supply chain, explained like a friend would. Every issue is a 4-minute read.</p>' +
+        '<p class="nl-lead">Supply chain, explained like a friend would.<br>One concept, one comparison and the one SCM story you need to know.<br>A 4-minute read, every Sun, Tue &amp; Thu.</p>' +
       '</div>' +
       '<div class="nl-mail" aria-hidden="true">' +
         '<div class="nl-mail-hero"><span class="nl-pill">SCM DAILY DROP · #1</span>' +
@@ -1621,7 +1621,8 @@
         '<div class="nl-mail-body"><div class="nl-mail-sub">Walmart and Zara do the exact opposite. Both win. Why? 🤔</div>' +
           '<div class="nl-mini"><div></div><div class="t">Efficient</div><div class="o">Responsive</div>' +
           '<div class="l">Wins on</div><div class="tc">Cost/unit</div><div class="oc">Speed</div>' +
-          '<div class="l">Freight</div><div class="tc">Sea</div><div class="oc">Air</div></div></div>' +
+          '<div class="l">Freight</div><div class="tc">Sea</div><div class="oc">Air</div></div>' +
+          '<div class="nl-stats"><div><b>+138%</b>rates</div><div><b>3.6M</b>TEUs</div><div><b>~10%</b>fleet</div></div></div>' +
       '</div>' +
       '<div class="nl-bottom">' +
         '<form class="nl-form" action="' + ACTION + '" method="post" novalidate>' +
