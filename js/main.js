@@ -1613,14 +1613,6 @@
         '<span class="nl-kicker">📦 Newsletter · Sun · Tue · Thu</span>' +
         '<h2 class="nl-title" id="nlPopTitle">SCM Daily Drop.</h2>' +
         '<p class="nl-lead">Supply chain, explained like a friend would. Every issue is a 4-minute read.</p>' +
-        '<form class="nl-form" action="' + ACTION + '" method="post" novalidate>' +
-          '<label class="sr-only" for="nlPopEmail">Email address</label>' +
-          '<input id="nlPopEmail" name="email_address" type="email" required placeholder="you@email.com" autocomplete="email">' +
-          '<button type="submit" class="nl-btn">' + BTN + '</button>' +
-        '</form>' +
-        '<p class="nl-msg" role="status" aria-live="polite"></p>' +
-        '<p class="nl-fine">No spam. Unsubscribe anytime with one click.</p>' +
-        '<button type="button" class="nl-later">Maybe later</button>' +
       '</div>' +
       '<div class="nl-mail" aria-hidden="true">' +
         '<div class="nl-mail-hero"><span class="nl-pill">SCM DAILY DROP · #1</span>' +
@@ -1630,6 +1622,16 @@
           '<div class="nl-mini"><div></div><div class="t">Efficient</div><div class="o">Responsive</div>' +
           '<div class="l">Wins on</div><div class="tc">Cost/unit</div><div class="oc">Speed</div>' +
           '<div class="l">Freight</div><div class="tc">Sea</div><div class="oc">Air</div></div></div>' +
+      '</div>' +
+      '<div class="nl-bottom">' +
+        '<form class="nl-form" action="' + ACTION + '" method="post" novalidate>' +
+          '<label class="sr-only" for="nlPopEmail">Email address</label>' +
+          '<input id="nlPopEmail" name="email_address" type="email" required placeholder="you@email.com" autocomplete="email">' +
+          '<button type="submit" class="nl-btn">' + BTN + '</button>' +
+        '</form>' +
+        '<p class="nl-msg" role="status" aria-live="polite"></p>' +
+        '<div class="nl-foot"><p class="nl-fine">No spam. Unsubscribe anytime with one click.</p>' +
+        '<button type="button" class="nl-later">Maybe later</button></div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(pop);
