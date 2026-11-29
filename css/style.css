@@ -2899,87 +2899,102 @@ textarea { min-height: 130px; resize: vertical; }
 
 
 /* =====================================================
-   NEWSLETTER CARD ON HOME, 3D (Nov 2026; owner's idea from a reference,
-   made our own). .nl-stage gives depth; .nl-3d is the card. js part 35
-   sets, from the mouse:
-     --rx / --ry  how far the card leans (up to about 9 degrees)
-     --mx / --my  where the soft light (.nl-glare) sits
-     --h          the colour: orange (28) on the left -> mint (165) right
-   With no mouse (phones) or reduce motion it stays flat, colour = mint.
-   On top: the route of an issue (4 stations, a parcel moving between
-   them, the lit station gets class "on" from js part 35).
+   NEWSLETTER CARD ON HOME: SHIPPING LABEL (Nov 2026; owner asked for a
+   short card in our own style). One row on computers:
+     .nl-tag   label tab: barcode stripes + "SCM · DAILY · DROP" sideways,
+               a perforated edge between it and the rest
+     .nl-mid   pill, title, one line, the route of an issue (4 small stops
+               on a dashed line, a 📦 parcel moves along, js part 35)
+     .nl-side  email + button stacked, small print
+   js part 35 sets from the mouse: --rx/--ry (3D lean), --mx/--my (soft
+   light), --h (colour: orange 28 on the left -> mint 165 on the right).
+   Flat and mint without a mouse or with reduce motion.
    ===================================================== */
-.nl-stage { perspective: 1100px; }
+.nl-stage { perspective: 1200px; }
 .nl-3d {
   --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%; --h: 163;
   --hc: hsl(var(--h) 85% 58%);
-  position: relative; overflow: hidden; max-width: 900px; margin: 0 auto; text-align: center;
-  padding: 34px clamp(20px, 5vw, 56px) 30px; border-radius: 28px;
-  border: 1px solid hsl(var(--h) 80% 60% / .45);
+  position: relative; overflow: hidden; max-width: 1040px; margin: 0 auto;
+  display: grid; grid-template-columns: 74px minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch;
+  border-radius: 22px; border: 1px solid hsl(var(--h) 80% 60% / .45);
   background:
-    radial-gradient(circle at var(--mx) var(--my), hsl(var(--h) 85% 55% / .18), transparent 55%),
-    radial-gradient(circle at 0% 100%, rgba(var(--accent-3-rgb), .14), transparent 45%),
+    radial-gradient(circle at var(--mx) var(--my), hsl(var(--h) 85% 55% / .16), transparent 50%),
     var(--bg-2);
-  box-shadow: 0 30px 70px -40px hsl(var(--h) 85% 50% / .9), 0 0 0 1px rgba(255,255,255,.02) inset;
+  box-shadow: 0 26px 60px -38px hsl(var(--h) 85% 50% / .9);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
   transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s, box-shadow .4s;
 }
 .nl-3d.is-tilting { transition: transform .08s linear, border-color .2s, box-shadow .2s; }
 .nl-glare {
-  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
-  background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.12), transparent 40%);
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; z-index: 2;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.1), transparent 38%);
 }
 .nl-3d:hover .nl-glare { opacity: 1; }
 
-/* route of an issue */
-.nl-route-wrap { position: relative; max-width: 620px; margin: 0 auto 22px; }
+/* 1) label tab */
+.nl-tag {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 16px 0; background: hsl(var(--h) 85% 55% / .12); transition: background .4s;
+}
+.nl-tag::after {                       /* perforated edge */
+  content: ""; position: absolute; top: 10px; bottom: 10px; right: -2px; width: 4px;
+  background: radial-gradient(circle, var(--bg) 1.7px, transparent 2.1px) 0 0 / 4px 11px;
+}
+.nl-bars {                             /* barcode */
+  width: 38px; height: 46px; opacity: .85;
+  background: repeating-linear-gradient(90deg, var(--hc) 0 2px, transparent 2px 4px, var(--hc) 4px 5px, transparent 5px 8px, var(--hc) 8px 11px, transparent 11px 13px);
+}
+.nl-tag-txt { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 .7rem var(--font-head); letter-spacing: .28em; color: var(--hc); white-space: nowrap; }
+
+/* 2) words + route */
+.nl-mid { padding: 22px 26px 18px 30px; min-width: 0; }
+.nl-3d .nl-kicker { color: var(--hc); border-color: hsl(var(--h) 80% 60% / .35); background: hsl(var(--h) 80% 55% / .08); font-size: .7rem; padding: 3px 11px; }
+.nl-3d .nl-title { font-size: clamp(1.5rem, 2.6vw, 1.95rem); margin: 8px 0 4px; }
+.nl-3d .nl-lead { font-size: .9rem; }
+.nl-route-wrap { position: relative; margin-top: 14px; padding-top: 16px; }
 .nl-route { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
-.nl-route::before {                         /* the dashed road between the stations */
-  content: ""; position: absolute; top: 27px; left: 12.5%; right: 12.5%; height: 2px;
-  background: repeating-linear-gradient(90deg, hsl(var(--h) 80% 60% / .55) 0 7px, transparent 7px 14px);
+.nl-route::before {                     /* dashed line through the stops */
+  content: ""; position: absolute; top: 11px; left: 12.5%; right: 12.5%; height: 2px;
+  background: repeating-linear-gradient(90deg, hsl(var(--h) 80% 60% / .5) 0 6px, transparent 6px 12px);
 }
-.nl-route li { position: relative; display: grid; justify-items: center; gap: 9px; }
+.nl-route li { position: relative; display: grid; justify-items: center; gap: 5px; text-align: center; }
 .nl-route .st-ic {
-  width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 1.35rem;
-  background: var(--bg); border: 1.5px solid var(--line); transform: rotate(45deg);
-  transition: border-color .4s, box-shadow .4s, transform .5s cubic-bezier(.3,1.5,.5,1), background .4s;
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0;
+  background: var(--bg); border: 1.5px solid var(--line); transition: border-color .4s, box-shadow .4s, transform .4s;
 }
-.nl-route li b { font: 600 .72rem var(--font-body); letter-spacing: .04em; color: var(--muted); transition: color .4s; max-width: 110px; }
-.nl-route li.on .st-ic {
-  border-color: var(--hc); background: hsl(var(--h) 85% 55% / .14);
-  box-shadow: 0 0 0 6px hsl(var(--h) 85% 55% / .1), 0 0 26px hsl(var(--h) 85% 55% / .55);
-  transform: rotate(45deg) scale(1.08);
-}
+.nl-route .st-ic::after { content: attr(data-e); font-size: .72rem; }
+.nl-route li b { font: 600 .7rem/1.2 var(--font-body); color: var(--muted); transition: color .4s; }
+.nl-route li.on .st-ic { border-color: var(--hc); box-shadow: 0 0 0 4px hsl(var(--h) 85% 55% / .14); transform: scale(1.15); }
 .nl-route li.on b { color: var(--text); }
-.nl-route .st-ic { font-size: 0; }          /* the emoji lives in ::after so it is not turned */
-.nl-route .st-ic::after { content: attr(data-e); font-size: 1.35rem; transform: rotate(-45deg); }
 .nl-parcel {
-  position: absolute; top: 6px; left: 12.5%; margin-left: -14px; font-size: 1.2rem; line-height: 1; pointer-events: none;
-  transform: translateY(-18px); filter: drop-shadow(0 6px 8px rgba(0,0,0,.5));
+  position: absolute; top: 0; left: 12.5%; margin-left: -9px; font-size: .95rem; line-height: 1; pointer-events: none;
   transition: left 1.1s cubic-bezier(.6,0,.3,1);
 }
 
-.nl-3d .nl-kicker { color: var(--hc); border-color: hsl(var(--h) 80% 60% / .35); background: hsl(var(--h) 80% 55% / .08); }
-.nl-3d .nl-title { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 14px 0 10px; }
-.nl-3d .nl-lead { margin: 0 auto 22px; max-width: 560px; }
-.nl-3d .nl-side { max-width: 560px; margin: 0 auto; }
-.nl-3d .nl-form { flex-wrap: nowrap; }
-.nl-3d .nl-form input { flex: 1 1 auto; }
-.nl-3d .nl-btn { background: var(--hc); box-shadow: 0 10px 30px -10px var(--hc); transition: transform .2s, box-shadow .2s, background .4s; }
+/* 3) sign-up */
+.nl-3d .nl-side { display: flex; flex-direction: column; justify-content: center; padding: 20px 24px 18px 8px; }
+.nl-3d .nl-form { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+.nl-3d .nl-form input { flex: none; width: 100%; padding: 12px 18px; }
+.nl-3d .nl-btn { width: 100%; padding: 12px 20px; background: var(--hc); box-shadow: 0 10px 26px -12px var(--hc); transition: transform .2s, box-shadow .2s, background .4s; }
+.nl-3d .nl-msg { margin-top: 6px; min-height: 0; }
+.nl-3d .nl-fine { margin-top: 6px; font-size: .74rem; }
 [data-theme="light"] .nl-3d { --hc: hsl(var(--h) 80% 36%); }
 [data-theme="light"] .nl-3d .nl-btn { color: #fff; }
-.nl-3d .nl-fine { margin-top: 2px; }
 
+@media (max-width: 860px) {
+  .nl-3d { grid-template-columns: 56px minmax(0, 1fr); }
+  .nl-tag { grid-row: 1 / span 2; }
+  .nl-3d .nl-side { grid-column: 2; padding: 0 20px 20px 30px; }
+}
 @media (max-width: 600px) {
-  .nl-3d { padding: 26px 16px 22px; border-radius: 22px; }
-  .nl-route::before { top: 21px; }
-  .nl-route .st-ic { width: 42px; height: 42px; border-radius: 13px; }
-  .nl-route .st-ic::after { font-size: 1rem; }
-  .nl-route li b { font-size: .7rem; line-height: 1.2; }   /* at least 11px so it stays readable */
-  .nl-parcel { top: 2px; font-size: 1rem; margin-left: -11px; }
-  .nl-3d .nl-form { flex-wrap: wrap; }
-  .nl-3d .nl-btn { width: 100%; }
+  .nl-3d { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  .nl-tag { grid-row: auto; }
+  .nl-tag { flex-direction: row; justify-content: flex-start; padding: 10px 16px; }
+  .nl-tag::after { top: auto; bottom: -2px; left: 10px; right: 10px; width: auto; height: 4px; background-size: 11px 4px; }
+  .nl-bars { width: 46px; height: 18px; }
+  .nl-tag-txt { writing-mode: horizontal-tb; transform: none; letter-spacing: .2em; }
+  .nl-mid { padding: 16px 16px 4px; }
+  .nl-3d .nl-side { grid-column: 1; padding: 14px 16px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nl-3d, .nl-3d.is-tilting { transform: none; transition: none; }
