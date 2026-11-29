@@ -660,28 +660,48 @@
   </div>
 </section>
 
-<!-- ===== NEWSLETTER: SCM Daily Drop (Nov 2026) =====
-     A short sign-up card, last thing before the footer. The same sign-up
-     also appears as a pop-up 7 seconds after Home loads (js/main.js part 35).
-     KIT FORM ID: replace YOUR_FORM_ID in BOTH forms (this card and the
-     pop-up in js part 35) with the number from Kit
+<!-- ===== NEWSLETTER: SCM Daily Drop (redesigned Nov 2026) =====
+     The last thing before the footer. A centred card that leans toward the
+     mouse in 3D (a soft light follows the mouse) and changes colour from
+     the newsletter's orange on the left to mint on the right (js part 35).
+     On top, the ROUTE OF AN ISSUE: four stations (Face-off, Hidden in plain
+     sight, Deep dive, The one story) with a 📦 parcel that travels between
+     them and lights each one in turn. Then the title, a short line, the
+     email form and the small print. The same sign-up also appears as a
+     pop-up 5 seconds after Home loads.
+     KIT FORM ID: replace YOUR_FORM_ID here, in the footers and (copied
+     automatically) the pop-up
      (Kit → Grow → Landing Pages & Forms → your form → Publish → HTML). -->
 <section class="nl-sec" id="newsletter">
   <div class="wrap">
-    <div class="nl-strip reveal">
-      <div class="nl-copy">
-        <span class="nl-kicker">📦 Newsletter · Sun · Tue · Thu</span>
+    <div class="nl-stage reveal">
+      <div class="nl-3d">
+        <span class="nl-glare" aria-hidden="true"></span>
+
+        <!-- route of an issue: 4 stations + a travelling parcel -->
+        <div class="nl-route-wrap">
+        <ol class="nl-route" aria-label="Inside every issue">
+          <li class="on"><span class="st-ic" aria-hidden="true" data-e="⚔️"></span><b>Face-off</b></li>
+          <li><span class="st-ic" aria-hidden="true" data-e="🕵️"></span><b>Hidden in plain sight</b></li>
+          <li><span class="st-ic" aria-hidden="true" data-e="🧠"></span><b>Deep dive</b></li>
+          <li><span class="st-ic" aria-hidden="true" data-e="📰"></span><b>The one story</b></li>
+        </ol>
+        <span class="nl-parcel" aria-hidden="true">📦</span>
+        </div>
+
+        <span class="nl-kicker">Newsletter · Sun · Tue · Thu</span>
         <h2 class="nl-title">SCM Daily Drop.</h2>
-        <p class="nl-lead">Supply chain, explained like a friend would. A 4-minute read: one face-off, one concept people use but never got taught, and the one story you need to know.</p>
-      </div>
-      <div class="nl-side">
-        <form class="nl-form" action="https://app.kit.com/forms/YOUR_FORM_ID/subscriptions" method="post" novalidate>
-          <label class="sr-only" for="nlEmail">Email address</label>
-          <input id="nlEmail" name="email_address" type="email" required placeholder="you@email.com" autocomplete="email">
-          <button type="submit" class="nl-btn">Subscribe, it's free <span aria-hidden="true">→</span></button>
-        </form>
-        <p class="nl-msg" role="status" aria-live="polite"></p>
-        <p class="nl-fine">No spam. Unsubscribe anytime with one click.</p>
+        <p class="nl-lead">Supply chain, explained like a friend would. A 4-minute read with one face-off, one concept people use but never got taught, and the one story you need to know.</p>
+
+        <div class="nl-side">
+          <form class="nl-form" action="https://app.kit.com/forms/YOUR_FORM_ID/subscriptions" method="post" novalidate>
+            <label class="sr-only" for="nlEmail">Email address</label>
+            <input id="nlEmail" name="email_address" type="email" required placeholder="you@email.com" autocomplete="email">
+            <button type="submit" class="nl-btn">Subscribe, it's free <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="nl-msg" role="status" aria-live="polite"></p>
+          <p class="nl-fine">No spam. Unsubscribe anytime with one click.</p>
+        </div>
       </div>
     </div>
   </div>

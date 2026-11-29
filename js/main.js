@@ -1567,7 +1567,8 @@
       small sign-up in every footer) checks the email, then sends it to Kit without leaving the
       page and shows a friendly line. Until the Kit form ID is filled in
       (YOUR_FORM_ID in index.html and in POP below) it just says so.
-   b) The pop-up opens 5 seconds after Home loads, on EVERY load (owner
+   b) (and c, below: the Home card's 3D tilt + parcel route)
+      The pop-up opens 5 seconds after Home loads, on EVERY load (owner
       asked, Nov 2026), unless the visitor has just subscribed
       (sessionStorage "nlPop" = done). It waits for the cookie notice and the phone
       tip to be answered so they never stack, and skips itself if the
@@ -1603,6 +1604,50 @@
     });
   }
   document.querySelectorAll('.nl-form').forEach(wire);        // Home card + every footer
+
+  /* c) The Home card (.nl-3d): leans toward the mouse in 3D, a soft light
+     follows the mouse, and its colour runs from orange (left) to mint
+     (right). The parcel on the route moves to the next station every
+     2.2 s while the card is on screen. */
+  var tilt = card && card.querySelector('.nl-3d');
+  var calmNl = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (tilt && !calmNl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var raf = 0, ev = null;
+    tilt.addEventListener('mousemove', function (e) {
+      ev = e;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var r = tilt.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        tilt.classList.add('is-tilting');
+        tilt.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+        tilt.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+        tilt.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        tilt.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        tilt.style.setProperty('--h', Math.round(28 + x * 137));        // orange -> mint
+      });
+    });
+    tilt.addEventListener('mouseleave', function () {
+      tilt.classList.remove('is-tilting');
+      ['--rx', '--ry', '--mx', '--my', '--h'].forEach(function (k) { tilt.style.removeProperty(k); });
+    });
+  }
+  var stations = tilt ? tilt.querySelectorAll('.nl-route li') : [];
+  var parcel = tilt && tilt.querySelector('.nl-parcel');
+  if (stations.length && parcel) {
+    var at = 0;
+    function go(i) {
+      at = i % stations.length;
+      stations.forEach(function (li, k) { li.classList.toggle('on', k === at); });
+      parcel.style.left = (12.5 + at * 25) + '%';
+    }
+    go(0);
+    if (!calmNl) setInterval(function () {
+      var r = tilt.getBoundingClientRect();
+      if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+      go(at + 1);
+    }, 2200);
+  }
 
   if (!card) return;                                           // the pop-up is for Home only
   try { if (sessionStorage.getItem('nlPop') === 'done') return; } catch (e) {}   // already subscribed

@@ -411,7 +411,6 @@ section { padding: 110px 0; position: relative; }
 .tile {
   padding: 28px; position: relative; overflow: hidden; cursor: default;
   transition: transform .3s, border-color .3s;
-  transform-style: preserve-3d;
 }
 .tile::after { /* glow that follows the cursor (position set by JS) */
   content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
@@ -2743,12 +2742,6 @@ textarea { min-height: 130px; resize: vertical; }
    ===================================================== */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nl-sec { padding-top: 20px; }
-.nl-strip {
-  position: relative; overflow: hidden;
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: center;
-  padding: 34px 38px; border-radius: 24px; border: 1px solid var(--line);
-  background: radial-gradient(circle at 92% 0%, rgba(var(--accent-rgb), .14), transparent 50%), var(--card);
-}
 .nl-kicker {
   display: inline-block; font: 600 .78rem var(--font-body); letter-spacing: .04em; color: var(--accent);
   background: rgba(var(--accent-rgb), .08); border: 1px solid rgba(var(--accent-rgb), .3); padding: 5px 13px; border-radius: 99px;
@@ -2851,7 +2844,6 @@ textarea { min-height: 130px; resize: vertical; }
 .nl-stats b { display: block; font-size: .8rem; color: #6d28d9; }
 
 @media (max-width: 860px) {
-  .nl-strip { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px 24px; }
   .nl-box { grid-template-columns: minmax(0, 1fr); padding: 20px 18px 16px; width: min(420px, 100%); }
   .nl-mail { display: none; }
 }
@@ -2903,4 +2895,93 @@ textarea { min-height: 130px; resize: vertical; }
 @media (max-width: 600px) {
   .foot-nl { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 14px 14px; }
   .foot-nl .nl-btn { width: auto; padding: 10px 14px; }
+}
+
+
+/* =====================================================
+   NEWSLETTER CARD ON HOME, 3D (Nov 2026; owner's idea from a reference,
+   made our own). .nl-stage gives depth; .nl-3d is the card. js part 35
+   sets, from the mouse:
+     --rx / --ry  how far the card leans (up to about 9 degrees)
+     --mx / --my  where the soft light (.nl-glare) sits
+     --h          the colour: orange (28) on the left -> mint (165) right
+   With no mouse (phones) or reduce motion it stays flat, colour = mint.
+   On top: the route of an issue (4 stations, a parcel moving between
+   them, the lit station gets class "on" from js part 35).
+   ===================================================== */
+.nl-stage { perspective: 1100px; }
+.nl-3d {
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%; --h: 163;
+  --hc: hsl(var(--h) 85% 58%);
+  position: relative; overflow: hidden; max-width: 900px; margin: 0 auto; text-align: center;
+  padding: 34px clamp(20px, 5vw, 56px) 30px; border-radius: 28px;
+  border: 1px solid hsl(var(--h) 80% 60% / .45);
+  background:
+    radial-gradient(circle at var(--mx) var(--my), hsl(var(--h) 85% 55% / .18), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(var(--accent-3-rgb), .14), transparent 45%),
+    var(--bg-2);
+  box-shadow: 0 30px 70px -40px hsl(var(--h) 85% 50% / .9), 0 0 0 1px rgba(255,255,255,.02) inset;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s, box-shadow .4s;
+}
+.nl-3d.is-tilting { transition: transform .08s linear, border-color .2s, box-shadow .2s; }
+.nl-glare {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.12), transparent 40%);
+}
+.nl-3d:hover .nl-glare { opacity: 1; }
+
+/* route of an issue */
+.nl-route-wrap { position: relative; max-width: 620px; margin: 0 auto 22px; }
+.nl-route { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+.nl-route::before {                         /* the dashed road between the stations */
+  content: ""; position: absolute; top: 27px; left: 12.5%; right: 12.5%; height: 2px;
+  background: repeating-linear-gradient(90deg, hsl(var(--h) 80% 60% / .55) 0 7px, transparent 7px 14px);
+}
+.nl-route li { position: relative; display: grid; justify-items: center; gap: 9px; }
+.nl-route .st-ic {
+  width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 1.35rem;
+  background: var(--bg); border: 1.5px solid var(--line); transform: rotate(45deg);
+  transition: border-color .4s, box-shadow .4s, transform .5s cubic-bezier(.3,1.5,.5,1), background .4s;
+}
+.nl-route li b { font: 600 .72rem var(--font-body); letter-spacing: .04em; color: var(--muted); transition: color .4s; max-width: 110px; }
+.nl-route li.on .st-ic {
+  border-color: var(--hc); background: hsl(var(--h) 85% 55% / .14);
+  box-shadow: 0 0 0 6px hsl(var(--h) 85% 55% / .1), 0 0 26px hsl(var(--h) 85% 55% / .55);
+  transform: rotate(45deg) scale(1.08);
+}
+.nl-route li.on b { color: var(--text); }
+.nl-route .st-ic { font-size: 0; }          /* the emoji lives in ::after so it is not turned */
+.nl-route .st-ic::after { content: attr(data-e); font-size: 1.35rem; transform: rotate(-45deg); }
+.nl-parcel {
+  position: absolute; top: 6px; left: 12.5%; margin-left: -14px; font-size: 1.2rem; line-height: 1; pointer-events: none;
+  transform: translateY(-18px); filter: drop-shadow(0 6px 8px rgba(0,0,0,.5));
+  transition: left 1.1s cubic-bezier(.6,0,.3,1);
+}
+
+.nl-3d .nl-kicker { color: var(--hc); border-color: hsl(var(--h) 80% 60% / .35); background: hsl(var(--h) 80% 55% / .08); }
+.nl-3d .nl-title { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 14px 0 10px; }
+.nl-3d .nl-lead { margin: 0 auto 22px; max-width: 560px; }
+.nl-3d .nl-side { max-width: 560px; margin: 0 auto; }
+.nl-3d .nl-form { flex-wrap: nowrap; }
+.nl-3d .nl-form input { flex: 1 1 auto; }
+.nl-3d .nl-btn { background: var(--hc); box-shadow: 0 10px 30px -10px var(--hc); transition: transform .2s, box-shadow .2s, background .4s; }
+[data-theme="light"] .nl-3d { --hc: hsl(var(--h) 80% 36%); }
+[data-theme="light"] .nl-3d .nl-btn { color: #fff; }
+.nl-3d .nl-fine { margin-top: 2px; }
+
+@media (max-width: 600px) {
+  .nl-3d { padding: 26px 16px 22px; border-radius: 22px; }
+  .nl-route::before { top: 21px; }
+  .nl-route .st-ic { width: 42px; height: 42px; border-radius: 13px; }
+  .nl-route .st-ic::after { font-size: 1rem; }
+  .nl-route li b { font-size: .6rem; }
+  .nl-parcel { top: 2px; font-size: 1rem; margin-left: -11px; }
+  .nl-3d .nl-form { flex-wrap: wrap; }
+  .nl-3d .nl-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nl-3d, .nl-3d.is-tilting { transform: none; transition: none; }
+  .nl-parcel { transition: none; }
 }
