@@ -3000,3 +3000,17 @@ textarea { min-height: 130px; resize: vertical; }
   .nl-3d, .nl-3d.is-tilting { transform: none; transition: none; }
   .nl-parcel { transition: none; }
 }
+
+/* ANIMATED BARCODE (newsletter label tab, Nov 2026): a red laser line
+   scans up and down the barcode (like a warehouse scanner), the stripes
+   flicker very slightly, and on each pass the bars blink brighter as if
+   "read". Takes the card's colour. Off with reduce motion. */
+.nl-bars { position: relative; overflow: hidden; border-radius: 3px; animation: nl-bars-read 2.6s ease-in-out infinite; }
+.nl-bars::after {
+  content: ""; position: absolute; left: -4px; right: -4px; height: 2px; top: 0;
+  background: #ff3b3b; box-shadow: 0 0 6px 2px rgba(255,59,59,.75), 0 0 14px 4px rgba(255,59,59,.35);
+  animation: nl-laser 1.3s ease-in-out infinite alternate;
+}
+@keyframes nl-laser { from { top: 0; } to { top: calc(100% - 2px); } }
+@keyframes nl-bars-read { 0%, 40%, 60%, 100% { opacity: .85; filter: none; } 50% { opacity: 1; filter: brightness(1.5) drop-shadow(0 0 4px var(--hc)); } }
+@media (prefers-reduced-motion: reduce) { .nl-bars, .nl-bars::after { animation: none; } .nl-bars::after { display: none; } }
