@@ -2877,11 +2877,10 @@ textarea { min-height: 130px; resize: vertical; }
 }
 
 /* NEWSLETTER IN THE FOOTER (all six pages, Nov 2026): a slim card under
-   Explore + Get in touch (the Who-you-are column on the left runs down
-   beside it). Newsletter colour strip on top; words left, email + button
+   Explore + Get in touch, in one row with the "Have a role" card. Newsletter colour strip on top; words left, email + button
    right. Below 860px it takes the full width; phones stack it. */
 .foot-nl {
-  grid-column: 2 / 4; position: relative; overflow: hidden; align-self: end;
+  grid-column: 2 / 4; position: relative; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: center;
   padding: 18px 20px 16px; border-radius: 18px; border: 1px solid var(--line);
   background: radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb), .1), transparent 55%), var(--card);
@@ -2894,7 +2893,12 @@ textarea { min-height: 130px; resize: vertical; }
 .foot-nl .nl-form input { flex: 1 1 auto; padding: 10px 16px; font-size: .88rem; }
 .foot-nl .nl-btn { padding: 10px 18px; font-size: .88rem; }
 .foot-nl .nl-msg { margin-top: 6px; font-size: .78rem; min-height: 0; }
-@media (min-width: 861px) { .foot-brand { grid-row: span 2; } }
+/* the "Have a role" card and the newsletter card share one row, same height */
+.site-footer .foot-cta { margin-top: 0; max-width: none; }
+@media (max-width: 860px) {
+  .foot-brand { order: -2; }
+  .site-footer .foot-cta { order: -1; grid-column: 1 / -1; }
+}
 @media (max-width: 860px) { .foot-nl { grid-column: 1 / -1; } }
 @media (max-width: 600px) {
   .foot-nl { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 14px 14px; }
