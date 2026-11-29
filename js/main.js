@@ -1499,7 +1499,7 @@
   tip.querySelector('.pt-ok').addEventListener('click', function () {
     tip.classList.remove('show');
     try { sessionStorage.setItem('pcTip', '1'); } catch (e) {}
-    setTimeout(function () { tip.remove(); }, 400);
+    setTimeout(function () { tip.remove(); document.dispatchEvent(new CustomEvent('pctip:done')); }, 400);
   });
   if (window.__consentPending) document.addEventListener('consent:done', show, { once: true });
   else show();
@@ -1559,4 +1559,121 @@
   }
   start();
   if (phone.addEventListener) phone.addEventListener('change', start);
+})();
+
+
+/* 35) NEWSLETTER: SCM DAILY DROP (Home only, Nov 2026).
+   a) Every newsletter form (.nl-form: the card above the footer and the
+      pop-up) checks the email, then sends it to Kit without leaving the
+      page and shows a friendly line. Until the Kit form ID is filled in
+      (YOUR_FORM_ID in index.html and in POP below) it just says so.
+   b) The pop-up opens 7 seconds after Home loads, once per visit
+      (sessionStorage "nlPop"). It waits for the cookie notice and the phone
+      tip to be answered so they never stack, and skips itself if the
+      newsletter card is already on screen. Closes with ×, "Maybe later",
+      a click outside, or Esc; keyboard focus stays inside while open. */
+(function () {
+  var card = document.getElementById('newsletter');
+  if (!card) return;
+  var ACTION = card.querySelector('.nl-form').getAttribute('action');
+  var BTN = 'Subscribe, it\'s free <span aria-hidden="true">→</span>';
+
+  function wire(form) {
+    var input = form.querySelector('input[type=email]'), btn = form.querySelector('.nl-btn');
+    var msg = form.parentNode.querySelector('.nl-msg');
+    function say(t, ok) { msg.textContent = t; msg.className = 'nl-msg ' + (ok ? 'ok' : 'err'); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Please enter a valid email address.', false); input.focus(); return; }
+      if (form.action.indexOf('YOUR_FORM_ID') !== -1) { say('Sign-ups open very soon. Thanks for your patience!', false); return; }
+      btn.disabled = true; btn.textContent = 'Subscribing…';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.ok && (!res.j.status || res.j.status === 'success')) {
+            form.reset(); say('You\'re in! 🎉 Check your inbox to confirm your subscription.', true);
+            try { sessionStorage.setItem('nlPop', 'done'); } catch (e) {}
+          } else say('Something went wrong. Please try again.', false);
+        })
+        .catch(function () { form.submit(); })              // blocked? fall back to Kit's own page
+        .finally(function () { btn.disabled = false; btn.innerHTML = BTN; });
+    });
+  }
+  wire(card.querySelector('.nl-form'));
+
+  try { if (sessionStorage.getItem('nlPop')) return; } catch (e) {}
+  var pop = document.createElement('div');
+  pop.className = 'nl-pop';
+  pop.innerHTML =
+    '<div class="nl-shade"></div>' +
+    '<div class="nl-box" role="dialog" aria-modal="true" aria-labelledby="nlPopTitle">' +
+      '<button type="button" class="nl-x" aria-label="Close">×</button>' +
+      '<div class="nl-copy">' +
+        '<span class="nl-kicker">📦 Newsletter · Sun · Tue · Thu</span>' +
+        '<h2 class="nl-title" id="nlPopTitle">SCM Daily Drop.</h2>' +
+        '<p class="nl-lead">Supply chain, explained like a friend would. Every issue is a 4-minute read.</p>' +
+        '<ul class="nl-list">' +
+          '<li>⚔️ <b>Face-off:</b> FOB vs FCA, MRP vs DDMRP</li>' +
+          '<li>🕵️ <b>Hidden in plain sight:</b> what you hear at work but never got taught</li>' +
+          '<li>🧠 <b>Deep dive:</b> with Bangladesh examples and real numbers</li>' +
+          '<li>📰 <b>The one story:</b> the hottest SCM news, and why it matters</li>' +
+        '</ul>' +
+        '<form class="nl-form" action="' + ACTION + '" method="post" novalidate>' +
+          '<label class="sr-only" for="nlPopEmail">Email address</label>' +
+          '<input id="nlPopEmail" name="email_address" type="email" required placeholder="you@email.com" autocomplete="email">' +
+          '<button type="submit" class="nl-btn">' + BTN + '</button>' +
+        '</form>' +
+        '<p class="nl-msg" role="status" aria-live="polite"></p>' +
+        '<p class="nl-fine">No spam. Unsubscribe anytime with one click.</p>' +
+        '<button type="button" class="nl-later">Maybe later</button>' +
+      '</div>' +
+      '<div class="nl-mail" aria-hidden="true">' +
+        '<div class="nl-mail-hero"><span class="nl-pill">SCM DAILY DROP · #1</span>' +
+          '<div class="nl-mail-h">Efficient <i>vs</i><br>Responsive</div>' +
+          '<div class="nl-boxes"><b></b><b></b><b></b><b></b></div></div>' +
+        '<div class="nl-mail-body"><div class="nl-mail-sub">Walmart and Zara do the exact opposite. Both win. Why? 🤔</div>' +
+          '<div class="nl-mini"><div></div><div class="t">Efficient</div><div class="o">Responsive</div>' +
+          '<div class="l">Wins on</div><div class="tc">Cost/unit</div><div class="oc">Speed</div>' +
+          '<div class="l">Freight</div><div class="tc">Sea</div><div class="oc">Air</div></div></div>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(pop);
+  wire(pop.querySelector('.nl-form'));
+  var last = null;
+
+  function close() {
+    pop.classList.remove('show');
+    document.removeEventListener('keydown', keys);
+    if (last && last.focus) last.focus();
+    setTimeout(function () { pop.remove(); }, 450);
+  }
+  function keys(e) {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = pop.querySelectorAll('button, input');
+    var first = f[0], end = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
+    else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
+  }
+  function open() {
+    var r = card.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) return;             // already reading the card
+    try { sessionStorage.setItem('nlPop', 'seen'); } catch (e) {}
+    last = document.activeElement;
+    pop.classList.add('show');
+    document.addEventListener('keydown', keys);
+    setTimeout(function () { pop.querySelector('.nl-x').focus({ preventScroll: true }); }, 50);
+  }
+  pop.querySelector('.nl-x').addEventListener('click', close);
+  pop.querySelector('.nl-later').addEventListener('click', close);
+  pop.querySelector('.nl-shade').addEventListener('click', close);
+
+  function whenClear() {                                         // wait for the cookie notice / phone tip
+    if (document.querySelector('.consent.show')) { document.addEventListener('consent:done', function () { setTimeout(whenClear, 1500); }, { once: true }); return; }
+    if (document.querySelector('.pc-tip')) { document.addEventListener('pctip:done', function () { setTimeout(whenClear, 1200); }, { once: true }); return; }
+    open();
+  }
+  function start() { setTimeout(whenClear, 7000); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();

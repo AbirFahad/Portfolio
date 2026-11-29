@@ -660,6 +660,33 @@
   </div>
 </section>
 
+<!-- ===== NEWSLETTER: SCM Daily Drop (Nov 2026) =====
+     A short sign-up card, last thing before the footer. The same sign-up
+     also appears as a pop-up 7 seconds after Home loads (js/main.js part 35).
+     KIT FORM ID: replace YOUR_FORM_ID in BOTH forms (this card and the
+     pop-up in js part 35) with the number from Kit
+     (Kit → Grow → Landing Pages & Forms → your form → Publish → HTML). -->
+<section class="nl-sec" id="newsletter">
+  <div class="wrap">
+    <div class="nl-strip reveal">
+      <div class="nl-copy">
+        <span class="nl-kicker">📦 Newsletter · Sun · Tue · Thu</span>
+        <h2 class="nl-title">SCM Daily Drop.</h2>
+        <p class="nl-lead">Supply chain, explained like a friend would. A 4-minute read: one face-off, one concept people use but never got taught, and the one story you need to know.</p>
+      </div>
+      <div class="nl-side">
+        <form class="nl-form" action="https://app.kit.com/forms/YOUR_FORM_ID/subscriptions" method="post" novalidate>
+          <label class="sr-only" for="nlEmail">Email address</label>
+          <input id="nlEmail" name="email_address" type="email" required placeholder="you@email.com" autocomplete="email">
+          <button type="submit" class="nl-btn">Subscribe, it's free <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="nl-msg" role="status" aria-live="polite"></p>
+        <p class="nl-fine">No spam. Unsubscribe anytime with one click.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FOOTER (same on every page) =====
      A glass card with three columns: who you are, quick links, and how to
      reach you, plus a copyright line along the bottom. aria-current="page"
