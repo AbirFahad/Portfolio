@@ -2976,7 +2976,7 @@ textarea { min-height: 130px; resize: vertical; }
   .nl-route::before { top: 21px; }
   .nl-route .st-ic { width: 42px; height: 42px; border-radius: 13px; }
   .nl-route .st-ic::after { font-size: 1rem; }
-  .nl-route li b { font-size: .6rem; }
+  .nl-route li b { font-size: .7rem; line-height: 1.2; }   /* at least 11px so it stays readable */
   .nl-parcel { top: 2px; font-size: 1rem; margin-left: -11px; }
   .nl-3d .nl-form { flex-wrap: wrap; }
   .nl-3d .nl-btn { width: 100%; }
