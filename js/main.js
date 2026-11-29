@@ -1563,23 +1563,25 @@
 
 
 /* 35) NEWSLETTER: SCM DAILY DROP (Home only, Nov 2026).
-   a) Every newsletter form (.nl-form: the card above the footer and the
-      pop-up) checks the email, then sends it to Kit without leaving the
+   a) Every newsletter form (.nl-form: the Home card, the pop-up and the
+      small sign-up in every footer) checks the email, then sends it to Kit without leaving the
       page and shows a friendly line. Until the Kit form ID is filled in
       (YOUR_FORM_ID in index.html and in POP below) it just says so.
-   b) The pop-up opens 7 seconds after Home loads, once per visit
-      (sessionStorage "nlPop"). It waits for the cookie notice and the phone
+   b) The pop-up opens 5 seconds after Home loads, on EVERY load (owner
+      asked, Nov 2026), unless the visitor has just subscribed
+      (sessionStorage "nlPop" = done). It waits for the cookie notice and the phone
       tip to be answered so they never stack, and skips itself if the
       newsletter card is already on screen. Closes with ×, "Maybe later",
       a click outside, or Esc; keyboard focus stays inside while open. */
 (function () {
-  var card = document.getElementById('newsletter');
-  if (!card) return;
-  var ACTION = card.querySelector('.nl-form').getAttribute('action');
+  var first = document.querySelector('.nl-form');
+  if (!first) return;
+  var card = document.getElementById('newsletter');           // the Home card (Home only)
+  var ACTION = first.getAttribute('action');
   var BTN = 'Subscribe, it\'s free <span aria-hidden="true">→</span>';
 
   function wire(form) {
-    var input = form.querySelector('input[type=email]'), btn = form.querySelector('.nl-btn');
+    var input = form.querySelector('input[type=email]'), btn = form.querySelector('.nl-btn'), label = btn.innerHTML;
     var msg = form.parentNode.querySelector('.nl-msg');
     function say(t, ok) { msg.textContent = t; msg.className = 'nl-msg ' + (ok ? 'ok' : 'err'); }
     form.addEventListener('submit', function (e) {
@@ -1597,12 +1599,13 @@
           } else say('Something went wrong. Please try again.', false);
         })
         .catch(function () { form.submit(); })              // blocked? fall back to Kit's own page
-        .finally(function () { btn.disabled = false; btn.innerHTML = BTN; });
+        .finally(function () { btn.disabled = false; btn.innerHTML = label; });
     });
   }
-  wire(card.querySelector('.nl-form'));
+  document.querySelectorAll('.nl-form').forEach(wire);        // Home card + every footer
 
-  try { if (sessionStorage.getItem('nlPop')) return; } catch (e) {}
+  if (!card) return;                                           // the pop-up is for Home only
+  try { if (sessionStorage.getItem('nlPop') === 'done') return; } catch (e) {}   // already subscribed
   var pop = document.createElement('div');
   pop.className = 'nl-pop';
   pop.innerHTML =
@@ -1661,7 +1664,6 @@
   function open() {
     var r = card.getBoundingClientRect();
     if (r.top < innerHeight && r.bottom > 0) return;             // already reading the card
-    try { sessionStorage.setItem('nlPop', 'seen'); } catch (e) {}
     last = document.activeElement;
     pop.classList.add('show');
     document.addEventListener('keydown', keys);
@@ -1676,6 +1678,6 @@
     if (document.querySelector('.pc-tip')) { document.addEventListener('pctip:done', function () { setTimeout(whenClear, 1200); }, { once: true }); return; }
     open();
   }
-  function start() { setTimeout(whenClear, 7000); }
+  function start() { setTimeout(whenClear, 5000); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
