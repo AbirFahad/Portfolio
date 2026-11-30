@@ -3014,3 +3014,8 @@ textarea { min-height: 130px; resize: vertical; }
 @keyframes nl-laser { from { top: 0; } to { top: calc(100% - 2px); } }
 @keyframes nl-bars-read { 0%, 40%, 60%, 100% { opacity: .85; filter: none; } 50% { opacity: 1; filter: brightness(1.5) drop-shadow(0 0 4px var(--hc)); } }
 @media (prefers-reduced-motion: reduce) { .nl-bars, .nl-bars::after { animation: none; } .nl-bars::after { display: none; } }
+
+/* NEWSLETTER NOT CONNECTED YET (js part 35 adds .nl-off to <html> while
+   the Kit form ID is missing): hide the Home card and the footer sign-up.
+   The "Have a role" card then sits alone in its footer row. */
+.nl-off #newsletter, .nl-off .foot-nl { display: none !important; }

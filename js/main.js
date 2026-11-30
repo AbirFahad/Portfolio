@@ -1577,6 +1577,15 @@
 (function () {
   var first = document.querySelector('.nl-form');
   if (!first) return;
+
+  /* NOT CONNECTED YET? While the Kit form ID is still the placeholder
+     YOUR_FORM_ID, hide every sign-up (Home card, footer card, pop-up) so
+     visitors never meet a form that cannot work (audit, Dec 2026). They all
+     appear by themselves once the real ID is in index.html and the footers. */
+  if (first.getAttribute('action').indexOf('YOUR_FORM_ID') !== -1) {
+    document.documentElement.classList.add('nl-off');
+    return;
+  }
   var card = document.getElementById('newsletter');           // the Home card (Home only)
   var ACTION = first.getAttribute('action');
   var BTN = 'Subscribe, it\'s free <span aria-hidden="true">→</span>';
