@@ -1511,7 +1511,8 @@ textarea { min-height: 130px; resize: vertical; }
   .hero .grid > div:first-child { display: contents; }
   .hero .hello      { order: 1; justify-self: start; }
   .hero h1          { order: 2; }
-  .hero .role       { order: 3; margin-bottom: 22px; }
+  .hero .role       { order: 3; margin-bottom: 6px; }
+  .hero .hero-intro { order: 3; margin-bottom: 20px; font-size: .95rem; }
   .hero .btns       { order: 4; }
   .hero .avatar-stage { order: 5; height: 330px; margin-top: 18px; }
   .hero .core-tools { order: 6; margin-top: 8px; }
@@ -3019,3 +3020,12 @@ textarea { min-height: 130px; resize: vertical; }
    the Kit form ID is missing): hide the Home card and the footer sign-up.
    The "Have a role" card then sits alone in its footer row. */
 .nl-off #newsletter, .nl-off .foot-nl { display: none !important; }
+
+/* HERO ONE-LINE INTRO (Dec 2026 audit): a plain sentence under the typing
+   role, so a recruiter knows what Fahad does in one glance. */
+.hero .role { margin-bottom: 8px; }
+.hero-intro { color: var(--muted); font-size: 1.02rem; line-height: 1.55; max-width: 460px; margin-bottom: 30px; }
+/* skill rings now show a level word (Learning / Growing / Daily use) instead
+   of a self-rated percentage: smaller type so the words fit the ring */
+.ring b { font-size: .8rem; text-align: center; line-height: 1.15; max-width: 62px; }
+@media (max-width: 600px) { .ring b { font-size: .7rem; max-width: 52px; } }

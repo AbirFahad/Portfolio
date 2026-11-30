@@ -1190,6 +1190,9 @@
   // first play (saved in el._orig / el._cls).
   function loopMs(el) { var n = el.textContent.replace(/\s+/g, '').length; return Math.max(7000, Math.min(8000, 7000 + n * 60)); }
   // titles that replay with a lighter animation after the first full one
+  // only these keep repeating; every other title plays once when it first
+  // comes into view (Dec 2026 audit: a page that never sits still tires readers)
+  var LOOP = { qc: true };
   var REPLAY = {
     // Skills "The toolkit.": each word pops up one after another
     drop: function (el) { players.pop(el); }
@@ -1205,6 +1208,7 @@
     el._orig = el.innerHTML; el._cls = el.className;
     var ms = loopMs(el);                                    // measure before the animation adds extra words
     play(el);
+    if (!LOOP[el.dataset.anim]) return;                    // other titles play once (Dec 2026 audit)
     setInterval(function () {
       if (!el._visible || document.hidden) return;
       reset(el); (REPLAY[el.dataset.anim] || play)(el);
@@ -1483,27 +1487,9 @@
   if (window.__consentPending) setTimeout(open, 1200);   // after the page has settled
 })();
 
-/* 33) PHONE TIP (phones only, once): a small note suggesting a computer
-   for the full experience (bigger animations, the import map, the
-   certificate viewer), with an OK button. Waits until the cookie notice
-   is answered so the two never stack. Remembered in sessionStorage (shows
-   again on a new visit) so it never nags within one visit. */
-(function () {
-  if (!window.matchMedia('(max-width: 760px)').matches) return;
-  try { if (sessionStorage.getItem('pcTip')) return; } catch (e) {}
-  var tip = document.createElement('div');
-  tip.className = 'pc-tip'; tip.setAttribute('role', 'status');
-  tip.innerHTML = '<span class="pt-ic" aria-hidden="true">💻</span><p><b>Tip:</b> this portfolio looks its best on a computer, with the full animations and wider views.</p><button type="button" class="btn primary pt-ok">OK</button>';
-  document.body.appendChild(tip);
-  function show() { setTimeout(function () { tip.classList.add('show'); }, 900); }
-  tip.querySelector('.pt-ok').addEventListener('click', function () {
-    tip.classList.remove('show');
-    try { sessionStorage.setItem('pcTip', '1'); } catch (e) {}
-    setTimeout(function () { tip.remove(); document.dispatchEvent(new CustomEvent('pctip:done')); }, 400);
-  });
-  if (window.__consentPending) document.addEventListener('consent:done', show, { once: true });
-  else show();
-})();
+/* 33) (Removed, Dec 2026 audit) The phone tip ("this portfolio looks its
+   best on a computer") was the third note in a row on a phone's first
+   visit, so it was taken off. This number is kept so the parts stay in order. */
 
 
 /* 34) WHAT PEOPLE SAY ON PHONES (up to 760px): the three cards become one
@@ -1568,9 +1554,9 @@
       page and shows a friendly line. Until the Kit form ID is filled in
       (YOUR_FORM_ID in index.html and in POP below) it just says so.
    b) (and c, below: the Home card's 3D tilt + parcel route)
-      The pop-up opens 5 seconds after Home loads, on EVERY load (owner
-      asked, Nov 2026), unless the visitor has just subscribed
-      (sessionStorage "nlPop" = done). It waits for the cookie notice and the phone
+      The pop-up opens 5 seconds after Home loads, ONCE PER VISIT (Dec 2026
+      audit; was every load), and never after a sign-up (sessionStorage
+      "nlPop" = seen / done). It waits for the cookie notice and the phone
       tip to be answered so they never stack, and skips itself if the
       newsletter card is already on screen. Closes with ×, "Maybe later",
       a click outside, or Esc; keyboard focus stays inside while open. */
@@ -1606,7 +1592,7 @@
           if (res.ok && (!res.j.status || res.j.status === 'success')) {
             form.reset(); say('You\'re in! 🎉 Check your inbox to confirm your subscription.', true);
             try { sessionStorage.setItem('nlPop', 'done'); } catch (e) {}
-          } else say('Something went wrong. Please try again.', false);
+          } else say('Couldn’t reach the sign-up service. Check your connection and try again, or email me and I’ll add you.', false);
         })
         .catch(function () { form.submit(); })              // blocked? fall back to Kit's own page
         .finally(function () { btn.disabled = false; btn.innerHTML = label; });
@@ -1659,7 +1645,7 @@
   }
 
   if (!card) return;                                           // the pop-up is for Home only
-  try { if (sessionStorage.getItem('nlPop') === 'done') return; } catch (e) {}   // already subscribed
+  try { if (sessionStorage.getItem('nlPop')) return; } catch (e) {}   // already shown this visit, or subscribed
   var pop = document.createElement('div');
   pop.className = 'nl-pop';
   pop.innerHTML =
@@ -1718,6 +1704,7 @@
   function open() {
     var r = card.getBoundingClientRect();
     if (r.top < innerHeight && r.bottom > 0) return;             // already reading the card
+    try { sessionStorage.setItem('nlPop', 'seen'); } catch (e) {}   // once per visit (Dec 2026 audit)
     last = document.activeElement;
     pop.classList.add('show');
     document.addEventListener('keydown', keys);
