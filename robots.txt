@@ -2,3 +2,4 @@
 # When the domain is known, tools/set-domain.py adds the "Sitemap:" line below.
 User-agent: *
 Allow: /
+Sitemap: https://abdullahalfahad.me/sitemap.xml

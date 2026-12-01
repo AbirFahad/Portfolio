@@ -1,0 +1,37 @@
+# SERVER SETTINGS for the ITNut hosting (Apache / LiteSpeed).
+# Vercel ignores this file; the ITNut server reads it automatically.
+# 1) Always use the secure address https://abdullahalfahad.me
+#    (http:// and www. are sent there, so Google sees one address)
+# 2) Show our own "page not found" page for wrong addresses
+# 3) Let browsers keep pictures, fonts, CSS and JS for a while (faster repeat visits)
+# 4) Send text files compressed (smaller downloads)
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://abdullahalfahad.me%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+# hide the GitHub folder if it is ever uploaded by mistake
+<IfModule mod_rewrite.c>
+  RewriteRule (^|/)\.git(/|$) - [F,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType application/pdf "access plus 7 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/xml application/xml image/svg+xml
+</IfModule>
