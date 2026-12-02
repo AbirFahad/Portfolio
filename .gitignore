@@ -1,0 +1,3 @@
+# Private settings files: never upload these to GitHub
+.env
+.env.*
